@@ -75,7 +75,7 @@ local function prepareOzonationCt(controllerAddress, qty, catalyzer)
 
 
     if type(controllerAddress) ~= 'string' or type(qty) ~= 'number' or
-    type(catalyzer) != 'table' then return go end --- type check the input
+    type(catalyzer) ~= 'table' then return go end --- type check the input
     qty = math.max(0, qty or 0)
 
     if catalyzer ~= nil and catalyzer.address ~= nil then
