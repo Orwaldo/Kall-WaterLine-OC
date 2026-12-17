@@ -18,7 +18,7 @@ Catalyst.__index = Catalyst
 --- @param sinkSide number Number of the face to push to (leave blank for adapter to source)
 --- @param kind string type of resource (item|fluid)
 
-function Catalyst.new(address:string, name:name, sourceSide:number, sinkSide:number, kind:string)
+function Catalyst.new(address, name, sourceSide, sinkSide, kind)
     return setmetatable({address=address, name=name, sourceSide=sourceSide, sinkSide=sinkSide, kind=kind})
 end
 function Catalyst.__tostring()
