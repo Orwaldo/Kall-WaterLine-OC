@@ -1,0 +1,48 @@
+local config = {}
+
+config.machines = {}
+
+local function makeDefaultMachine(...)
+    for i, addr in ipairs(table.pack(...)) do
+        if type(addr) ~= 'string'  and type(addr) ~= table and addr ~= nil then
+            error({code=2, message="bad argument #"..tostring(i)..
+            ". expected string, got "..type(addr)})
+        end
+    end 
+    return {
+        controller = nil,
+        catalyzer = nil,
+        input = nil,
+        enhance = nil
+    }
+end
+
+config.machines.clarification = makeDefaultMachine()
+clar = config.machines.clarification
+clar.controller = nil
+clar.catalyzer = nil
+clar.input = nil
+clar.enhance = nil
+
+config.machines.ozonation = makeDefaultMachine()
+ozon = config.machines.ozonation
+ozon.controller = nil
+ozon.input = nil
+ozon.catalyzer = nil
+ozon.enhance = nil
+
+config.machines.flocculation = makeDefaultMachine()
+floc = config.machines.flocculation
+floc.controller = nil
+floc.catalyzer = nil
+floc.input = nil
+floc.enhance = nil
+
+config.machines.ph = makeDefaultMachine()
+ph = config.machines.ph
+ph.controller = nil
+ph.catalyzer = nil
+ph.input = nil
+ph.enhance = nil
+
+return config
