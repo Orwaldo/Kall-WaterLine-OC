@@ -25,7 +25,7 @@ function Catalyst.__tostring()
     "\nType: "..tostring(kind)..'\n'
 end
 
-local function work.prepareClarifier(controller, qty)
+function work.prepareClarifier(controller, qty)
     local go = {
         ready=true,
         enhanced=false,
@@ -49,14 +49,14 @@ local function work.prepareClarifier(controller, qty)
     return go
 end
 
-local function work.tableFind(table, pred)
+function work.tableFind(table, pred)
     for key, value in pairs(table) do
         if pred(key, value) then return key, value end
     end
     return nil
 end
 
-local function work.prepareOzonation(controllerAddress, qty, catalyzer)
+function work.prepareOzonation(controllerAddress, qty, catalyzer)
     local go = { -- basically the status to return
         ready = false,
         enhanced = false,
@@ -144,7 +144,7 @@ local function work.prepareOzonation(controllerAddress, qty, catalyzer)
     return go
 end
 
-local function work.prepareFlocculation(controllerAddr, qty, catalyzer)
+function work.prepareFlocculation(controllerAddr, qty, catalyzer)
     local go = {
         ready = false,
         enhanced = false,
