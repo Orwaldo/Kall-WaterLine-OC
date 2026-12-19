@@ -1,14 +1,10 @@
-component = require('component')
-sides = require('sides')
-ae = component.me_controller
+local component = require('component')
+local sides = require('sides')
+local config = require('config')
 
-local clarifier = {
-    address = '',
-    
-}
+local work = {}
 
 local Catalyst = {}
-
 Catalyst.__index = Catalyst
 
 --- Create a Catalyst object
@@ -27,11 +23,9 @@ function Catalyst.__tostring()
     "\nPulls form: "..tostring(sides[sourceSide])..'\n'..
     "\nPushes to: "..tostring(sides[sinkSide])..'\n'..
     "\nType: "..tostring(kind)..'\n'
-    
-    
 end
 
-local function prepareClarifier(controller, qty)
+local function work.prepareClarifier(controller, qty)
     local go = {
         ready=true,
         enhanced=false,
@@ -55,14 +49,14 @@ local function prepareClarifier(controller, qty)
     return go
 end
 
-local function tableFind(table, pred)
+local function work.tableFind(table, pred)
     for key, value in pairs(table) do
         if pred(key, value) then return key, value end
     end
     return nil
 end
 
-local function prepareOzonationCt(controllerAddress, qty, catalyzer)
+local function work.prepareOzonation(controllerAddress, qty, catalyzer)
     local go = { -- basically the status to return
         ready = false,
         enhanced = false,
@@ -150,7 +144,7 @@ local function prepareOzonationCt(controllerAddress, qty, catalyzer)
     return go
 end
 
-local function prepareFlocculation(controllerAddr, qty, catalyzer)
+local function work.prepareFlocculation(controllerAddr, qty, catalyzer)
     local go = {
         ready = false,
         enhanced = false,
@@ -237,3 +231,5 @@ local function prepareFlocculation(controllerAddr, qty, catalyzer)
     end
     return go
 end
+
+return work
